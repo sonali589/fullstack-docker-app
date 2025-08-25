@@ -10,6 +10,7 @@ services:
     volumes:
       - db-data:/var/lib/postgresql/data
 
+
   backend:
     build: ./backend
     environment:
@@ -23,12 +24,14 @@ services:
     depends_on:
       - db
 
+
   frontend:
     build: ./frontend
     ports:
       - "3000:5173"
     depends_on:
       - backend
+
 
 
 volumes:
